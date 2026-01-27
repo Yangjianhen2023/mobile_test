@@ -1,0 +1,21 @@
+<div class="container">
+  <h1>Item Details</h1>
+
+  <p>
+    <strong>Name:</strong>
+    <%= @item.name %>
+  </p>
+
+  <p>
+    <strong>Description:</strong>
+    <%= @item.description %>
+  </p>
+
+  <div class="container">
+    <div class="button-group">
+      <%= link_to 'Back', items_path, class: "button" %>
+      <%= link_to 'Edit', edit_item_path(@item), class: "button" %>
+      <%= button_to 'Destroy', item_path(@item), method: :delete, data: { confirm: 'Are you sure?' }, class: "button" %>
+    </div>
+  </div>
+</div>
