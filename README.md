@@ -1,24 +1,66 @@
-# README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+# Mobile Test
+Test Rails web application use hotwired to quickly package it into a usable mobile application (Android and iOS).
 
-Things you may want to cover:
+# Version
+- ruby 3.4.8
+- Rails 8.1.2
 
-* Ruby version
+# Make Sure You Have
+- Visual Studio Code
+- Android Studio (latest version)
+- Xcode
 
-* System dependencies
+# Ensure the web code is used
+- Make sure the application.html.erb header has the viewport enabled.
 
-* Configuration
+`
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+`
 
-* Database creation
+- CSS adjustments to UI.
 
-* Database initialization
+`
+@media (max-width: 600px) {}
+`
 
-* How to run the test suite
+# Create Android Environment
+It only needs to be run the first time.
 
-* Services (job queues, cache servers, search engines, etc.)
+`
+npx cap init
+npm install --save @capacitor/android
+npx cap add android
+`
 
-* Deployment instructions
+Each code update must run
 
-* ...
+`
+npx cap copy
+`
+
+Enable android testing
+
+`
+npx cap open android
+`
+
+# Create IOS Environment
+
+- null
+
+# Packaging Android APK
+A key store must be prepared.
+
+`
+keytool -genkey -v -keystore my-release-key.keystore -alias my-app-key -keyalg RSA -keysize 2048 -validity 10000
+`
+
+Go to Android Studio
+Menu -> Build -> Generate Signed App Bundle or APK...
+
+Check key alias command (PowerShell)
+
+`
+keytool -list -v -keystore "C:\Users\<path>\my-release-key.keystore"
+`
